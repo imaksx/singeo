@@ -24,9 +24,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-^o53-z0r5ewqh7-rui=i-#4l*r42@3ynr8lfym%=ymd)drq&9l"
 
 # SECURITY WARNING: don't run with debug turned on in production!
+#Не забудь вернуть False в проде!
 DEBUG = True
 
-ALLOWED_HOSTS = ["singeo.ru", "www.singeo.ru", "127.0.0.1"]
+ALLOWED_HOSTS = ["www.singeo.ru", "singeo.ru", "127.0.0.1","89.104.68.61" ]
+#ALLOWED_HOSTS = ["89.104.68.61"]
 # ALLOWED_HOSTS = []
 
 MEDIA_URL = "/media/"
@@ -144,4 +146,3 @@ REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 10,
 }
-

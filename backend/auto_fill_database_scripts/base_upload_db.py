@@ -1,13 +1,7 @@
 import os
 import sys
-import django
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'singeo_backend.settings')
-
-# папка с manage.py — на уровень выше папки со скриптами
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-django.setup()
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 if __name__ == "__main__":
     try:

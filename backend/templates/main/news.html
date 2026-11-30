@@ -55,13 +55,13 @@
             <div class="news__row">
                 {% for article in news %}
                     <div class="card">
-                        <div class="card__prev">
+                        <a href="{% url 'news_detail' article.id %}" class="card__prev">
                             {% if article.images.count > 0 %}
                                 <img src="{{ article.images.first.image.url }}" alt="card__prev-img" class="news-image">
                             {% else %}
                                 <p>Нет изображений</p>
                             {% endif %}
-                        </div>
+                        </a>
                         <div class="card__content ">
                             <div class="card__timestamp">{{ article.pub_date }}</div>
                             <div class="card__title card__title_news">{{ article.name }}</div>

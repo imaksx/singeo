@@ -1,4 +1,4 @@
-#!D:\Dev\singeo_project\singeo\backend\venv\Scripts\python.exe
+#!C:\Users\Diana\Desktop\singeo_from_serv_main\singeo_from_serv\backend\venv\Scripts\python.exe
 # When the django-admin.py deprecation ends, remove this script.
 import warnings
 
