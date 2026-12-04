@@ -2,31 +2,55 @@ YourNamespace = {
   index: {
     init: function () {
       document.addEventListener("DOMContentLoaded", () => {
-        const locOpenButton = document.querySelectorAll(".project__map__item__button");
-        const locCloseButton = document.querySelectorAll(".project__map__item__button__close");
         const projectsMap = document.querySelector(".projects__map");
-        const projectsList = projectsMap.querySelectorAll(".project__map__item__wrapper");
+        const mobileMap = window.matchMedia("(max-width: 576px)");
+        const header = document.querySelector(".header");
+        let openCard = null;
 
-        const filters = document.querySelector(".product__filters");
+        function positionCard() {
+          if (!openCard || mobileMap.matches) return;
+          const gap = 12;
+          const pin = openCard.parentElement.getBoundingClientRect();
+          const card = openCard.getBoundingClientRect();
+          const viewport = document.documentElement;
+          const maxLeft = viewport.clientWidth - gap - card.width;
+          const maxTop = viewport.clientHeight - gap - card.height;
+          const headerBottom = header.getBoundingClientRect().bottom + gap;
+          const minTop = headerBottom <= maxTop ? Math.max(gap, headerBottom) : gap;
+          const left = Math.max(gap, Math.min(pin.left + (pin.width - card.width) / 2, maxLeft));
+          const viewportTop = Math.max(minTop, Math.min(pin.top + (pin.height - card.height) / 2, maxTop));
+          // Keep the popup with the map when the whole section scrolls away.
+          const map = projectsMap.getBoundingClientRect();
+          const top = Math.min(map.bottom, Math.max(map.top - card.height, viewportTop));
+          openCard.style.setProperty("--popup-left", (left - pin.left) + "px");
+          openCard.style.setProperty("--popup-top", (top - pin.top) + "px");
+        }
 
-        locOpenButton.forEach((item) => {
-          item.addEventListener("click", (e) => {
-            projectsList.forEach((project) => {
-              if (project == item.nextElementSibling) {
-                project.classList.add("active");
-              } else {
-                project.classList.remove("active");
-              }
-            });
-          });
+        const cardObserver = new ResizeObserver(positionCard);
+        function closeCard() {
+          if (!openCard) return;
+          cardObserver.unobserve(openCard);
+          openCard.classList.remove("active");
+          openCard = null;
+        }
+
+        projectsMap.addEventListener("click", event => {
+          if (event.target.closest(".project__map__item__button__close")) {
+            const pin = openCard?.previousElementSibling;
+            closeCard();
+            pin?.focus({ preventScroll: true });
+            return;
+          }
+          const pin = event.target.closest(".project__map__item__button");
+          if (!pin) return;
+          closeCard();
+          openCard = pin.nextElementSibling;
+          openCard.classList.add("active");
+          positionCard();
+          cardObserver.observe(openCard);
         });
-
-        locCloseButton.forEach((item) => {
-          item.addEventListener("click", (e) => {
-            console.log(item)
-            item.closest(".active").classList.remove("active");
-          });
-        });
+        window.addEventListener("resize", positionCard);
+        window.addEventListener("scroll", positionCard, { passive: true });
 
         const animateElems = document.querySelectorAll(".scroll_animate");
         if (animateElems.length > 0) {

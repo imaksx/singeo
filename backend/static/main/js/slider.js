@@ -1,246 +1,114 @@
-const carousels = document.querySelectorAll(".carousel");
-
-var initSlider = function (controls) {
-  let { countWidth, carousel, autoplay, swipe } = controls;
-  const carouselInner = carousel.querySelector(".carousel__cards");
-  const carouselItemList = carousel.querySelectorAll(".carousel-item");
-  const carouselPagPoint = carousel.querySelector(".carousel__pagination_point");
-  const carouselPagArrow = carousel.querySelector(".carousel__pagination_arrow");
-
-  let currentItem = 0;
-  let isAnimate = false;
-
-  if (carouselItemList.length <= countWidth || carouselItemList.length <= 0) {
-    if (carouselPagArrow) carouselPagArrow.style.display = "none";
+function initSlider(carousel) {
+  const track = carousel.querySelector(".carousel__cards");
+  const slides = Array.from(track.querySelectorAll(".carousel-item"));
+  const arrows = carousel.querySelector(".carousel__pagination_arrow");
+  if (!slides.length) {
+    if (arrows) arrows.hidden = true;
     return;
   }
+  const dots = carousel.querySelector(".carousel__pagination_point");
+  const previous = arrows?.querySelector(".carousel__pagination-prev");
+  const next = arrows?.querySelector(".carousel__pagination-next");
+  // scrollWidth and clientWidth are integral, but scrollLeft may be fractional.
+  const tolerance = 0.75;
+  let stops = [];
 
-  if (carouselPagPoint) {
-    carouselItemList.forEach((item, index) => {
-      carouselPagPoint.innerHTML += `
-      <div class="carousel__pagination_point__item" data-id = ${index}>
-        <span>${index + 1}</span>
-      </div>
-      `;
-    });
-
-    carouselPagPoint.addEventListener("click", (e) => {
-      if (!e.target.closest(".carousel__pagination_point") || isAnimate || !e.target.closest(".carousel__pagination_point__item")) return;
-      let target = e.target.closest(".carousel__pagination_point__item");
-
-      target.style.opacity = ".6";
-
-      if (Number(target.dataset.id) || Number(target.dataset.id) == 0) {
-        currentItem = target.dataset.id;
-      }
-      updatePosition(currentItem);
-    });
+  function moveTo(index) {
+    track.scrollTo({ left: stops[index], behavior: "smooth" });
   }
 
-  if (carouselPagArrow) {
-    const prevBtn = carouselPagArrow.querySelector(".carousel__pagination-prev");
-    const nextBtn = carouselPagArrow.querySelector(".carousel__pagination-next");
-    prevBtn.classList.add("disabled");
-    prevBtn.disabled = true;
-    nextBtn.addEventListener("click", (e) => {
-      if (isAnimate) return;
-      currentItem++;
-
-      prevBtn.disabled = false;
-      prevBtn.classList.remove("disabled");
-
-      if (currentItem >= carouselItemList.length - countWidth) {
-        nextBtn.disabled = true;
-        nextBtn.classList.add("disabled");
-      }
-      if (Visible(carouselItemList[carouselItemList.length - 1])) {
-        currentItem--;
-        return;
-      }
-      updatePosition(currentItem);
-    });
-    prevBtn.addEventListener("click", (e) => {
-      if (isAnimate) return;
-      currentItem--;
-      nextBtn.disabled = false;
-      nextBtn.classList.remove("disabled");
-      if (currentItem <= 0) {
-        prevBtn.disabled = true;
-        prevBtn.classList.add("disabled");
-      }
-      if (Visible(carouselItemList[0])) {
-        currentItem++;
-        return;
-      }
-      updatePosition(currentItem);
-    });
+  function step(direction, wrap = false) {
+    const position = track.scrollLeft;
+    const target = direction > 0
+      ? stops.findIndex(left => left > position + tolerance)
+      : stops.findLastIndex(left => left < position - tolerance);
+    if (target >= 0) moveTo(target);
+    else if (wrap) moveTo(direction > 0 ? 0 : stops.length - 1);
   }
 
-  var updatePosition = function (currentItem) {
-    let width = carouselItemList[1].offsetLeft;
-    let width2 = carouselItemList[0].offsetWidth;
+  function setDisabled(button, disabled) {
+    button.setAttribute("aria-disabled", String(disabled));
+    button.classList.toggle("disabled", disabled);
+  }
 
-    carouselInner.style.transform = `translateX(${-currentItem * width}px)`;
+  function updateControls() {
+    if (arrows) {
+      setDisabled(previous, track.scrollLeft <= tolerance);
+      setDisabled(next, track.scrollLeft >= stops[stops.length - 1] - tolerance);
+    }
+    if (dots) {
+      const current = stops.reduce((nearest, left, index) =>
+        Math.abs(left - track.scrollLeft) < Math.abs(stops[nearest] - track.scrollLeft) ? index : nearest, 0);
+      Array.from(dots.children).forEach((dot, index) => {
+        dot.style.opacity = index === current ? "1" : ".6";
+        dot.style.transform = index === current ? "scale(1)" : "scale(.8)";
+      });
+    }
+  }
 
-    isAnimate = true;
-    setTimeout(() => {
-      isAnimate = false;
-    }, 600);
+  function measure() {
+    const end = Math.max(0, track.scrollWidth - track.clientWidth);
+    const origin = slides[0].getBoundingClientRect().left;
+    stops = [0];
+    for (const slide of slides.slice(1)) {
+      const left = slide.getBoundingClientRect().left - origin;
+      if (left < end - tolerance && left > stops[stops.length - 1] + tolerance) stops.push(left);
+    }
+    if (end > tolerance) stops.push(end);
 
-    if (carouselPagPoint) {
-      Points = carouselPagPoint.querySelectorAll(".carousel__pagination_point__item");
-      Points.forEach((point, index) => {
-        if (currentItem == index) {
-          point.style.opacity = "1";
+    if (arrows) arrows.hidden = stops.length === 1;
+    if (dots && dots.childElementCount !== (stops.length > 1 ? stops.length : 0)) {
+      dots.replaceChildren();
+      if (stops.length > 1) {
+        stops.forEach((_, index) => {
+          const dot = document.createElement("div");
+          dot.className = "carousel__pagination_point__item";
+          dot.textContent = index + 1;
+          dot.addEventListener("click", () => moveTo(index));
+          dots.append(dot);
+        });
+      }
+    }
+    updateControls();
+  }
 
-          point.style.transform = "scale(1, 1)";
-        } else {
-          point.style.opacity = ".6";
-          point.style.transform = "scale(.8, .8)";
+  if (arrows) {
+    for (const [button, direction, label] of [[previous, -1, "Назад"], [next, 1, "Вперёд"]]) {
+      button.setAttribute("role", "button");
+      button.setAttribute("aria-label", label);
+      button.tabIndex = 0;
+      button.addEventListener("click", () => {
+        if (button.getAttribute("aria-disabled") !== "true") step(direction);
+      });
+      button.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          button.click();
         }
       });
     }
-  };
-
-  var Visible = function (target) {
-    const container = document.querySelector(".container");
-
-    // Все позиции элемента
-    var targetPosition = {
-        top: window.scrollY + target.getBoundingClientRect().top,
-        left: window.scrollX + target.getBoundingClientRect().left,
-        right: window.scrollX + target.getBoundingClientRect().right,
-        bottom: window.scrollY + target.getBoundingClientRect().bottom,
-      },
-      // Получаем позиции окна
-      windowPosition = {
-        top: window.scrollY,
-        left: window.scrollX + container.offsetLeft,
-        right: window.scrollX + container.offsetLeft + container.clientWidth,
-        bottom: window.scrollY + document.documentElement.clientHeight,
-      };
-
-    if (
-      // Если позиция верхней части элемента меньше позиции нижней чайти окна, то элемент виден снизу
-      targetPosition.right - 50 < windowPosition.right && // Если позиция правой стороны элемента больше позиции левой части окна, то элемент виден слева
-      targetPosition.left + 50 > windowPosition.left
-    ) {
-      // Если позиция левой стороны элемента меньше позиции правой чайти окна, то элемент виден справа
-      // Если элемент полностью видно, то запускаем следующий код
-      return true;
-    } else {
-      // Если элемент не видно, то запускаем этот код
-      return false;
-    }
-  };
-
-  updatePosition(currentItem);
-
-  if (autoplay) {
-    setInterval(() => {
-      if (!isAnimate) {
-        currentItem++;
-        if (currentItem > carouselItemList.length - 1) currentItem = 0;
-        updatePosition(currentItem);
-      }
-    }, 5000);
   }
 
-  if (swipe) {
-    carousel.addEventListener("touchstart", handleTouchStart, false);
-    carousel.addEventListener("touchmove", handleTouchMove, false);
-
-    let xDown = null,
-      yDown = null;
-
-    // Фиксируем изначальные координаты прикосновения
-    function handleTouchStart(evt) {
-      const { clientX, clientY } = evt.touches[0];
-      xDown = clientX;
-      yDown = clientY;
-    }
-
-    // Отслеживаем движение пальца и определяем направление свайпа
-    function handleTouchMove(evt) {
-      if (!xDown || !yDown) {
-        return; // Если изначальные координаты не зафиксированы, прекращаем выполнение
-      }
-
-      const { clientX, clientY } = evt.touches[0];
-
-      const xDiff = xDown - clientX;
-      const yDiff = yDown - clientY;
-
-      // Вычисляем, был ли свайп выполнен по горизонтали или вертикали
-      if (Math.abs(xDiff) > Math.abs(yDiff)) {
-        if (xDiff > 0) {
-          currentItem++;
-          if (currentItem > carouselItemList.length - 1) currentItem = 0;
-          updatePosition(currentItem);
-        } else {
-          currentItem--;
-          if (currentItem < 0) currentItem = carouselItemList.length - 1;
-          updatePosition(currentItem);
-        }
-      }
-
-      // Обнуляем координаты после распознавания свайпа
-      xDown = yDown = null;
-    }
+  if (dots) {
+    let start;
+    track.addEventListener("touchstart", event => { start = event.touches[0]; }, { passive: true });
+    track.addEventListener("touchend", event => {
+      if (!start) return;
+      const dx = start.clientX - event.changedTouches[0].clientX;
+      const dy = start.clientY - event.changedTouches[0].clientY;
+      if (Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy)) step(Math.sign(dx), true);
+      start = null;
+    });
   }
-};
-//var initSlider = function (countWidth, carousel, autoplay = false) {
-const project = document.querySelector(".projects");
-const product = document.querySelector(".products");
-const news = document.querySelector(".news__banner");
-const team = document.querySelector(".team");
-const productProject = document.querySelector(".product-project");
-if (project) {
-  const projectCarousels = project.querySelectorAll(".carousel");
-  projectCarousels.forEach((carousel) => {
-    initSlider({
-      countWidth: 1,
-      carousel,
-      swipe: true,
-    });
-  });
+
+  measure();
+  track.addEventListener("scroll", updateControls, { passive: true });
+  const observer = new ResizeObserver(measure);
+  observer.observe(track);
+  slides.forEach(slide => observer.observe(slide));
+  if (carousel.classList.contains("news__carousel") && slides.length > 1) {
+    setInterval(() => step(1, true), 5000);
+  }
 }
-if (product) {
-  const productCarousels = product.querySelectorAll(".carousel");
-  productCarousels.forEach((carousel) => {
-    initSlider({
-      countWidth: 4,
-      carousel,
-    });
-  });
-}
-if (news) {
-  const newsCarousels = news.querySelectorAll(".carousel");
-  newsCarousels.forEach((carousel) => {
-    initSlider({
-      countWidth: 1,
-      carousel,
-      autoplay: true,
-      swipe: true,
-    });
-  });
-}
-if (team) {
-  const teamCarousels = team.querySelectorAll(".carousel");
-  teamCarousels.forEach((carousel) => {
-    initSlider({
-      countWidth: 4,
-      carousel,
-    });
-  });
-}
-if (productProject) {
-  const productProjectCarousels = productProject.querySelectorAll(".carousel");
-  productProjectCarousels.forEach((carousel) => {
-    initSlider({
-      countWidth: 1,
-      carousel,
-      swipe: true,
-    });
-  });
-}
+
+document.querySelectorAll(".carousel").forEach(initSlider);

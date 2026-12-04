@@ -3,7 +3,7 @@
 <section class="projects">
     <div class="container">
         <h2 class="section__title projects__title">
-            <a href="#" class="section__title__link projects__title__link">Проекты</a>
+            <a href="{% url 'projects' %}" class="section__title__link projects__title__link">Проекты</a>
         </h2>
     </div>
 
@@ -14,8 +14,11 @@
             <div class="project__map__item" 
                  style="left: calc({{ region.coords_x }}% + 1.75% - 25px / 2); top: calc({{ region.coords_y }}% + 1.75% - 25px / 2);"
             >
-                <button class="project__map__item__button">
-                    <i class="fa-solid fa-location-dot"></i>
+                <button type="button" class="project__map__item__button" aria-label="Проекты региона {{ region.name }}">
+                    <svg viewBox="-1 -1 18 22" aria-hidden="true">
+                        <path d="M8 0a8 8 0 0 1 8 8c0 4.1-5.3 10.1-7.3 11.7a1 1 0 0 1-1.4 0C5.3 18.1 0 12.1 0 8a8 8 0 0 1 8-8Z M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" fill-rule="evenodd"/>
+                        <circle cx="8" cy="8" r="3" fill="transparent"/>
+                    </svg>
                 </button>
 
                 <div class="project__map__item__wrapper">
@@ -31,10 +34,10 @@
                                 <div class="card__content">
                                     <div class="card__title">{{ project.name }}</div>
                                     <div class="card__desc">{% include "includes/description.html" with text=project.description only %}</div>
-                                    <a href="{% url 'project_detail' project.id %}" class="button button__accent card__button">
-                                        <span>Смотреть</span>
-                                    </a>
                                 </div>
+                                <a href="{% url 'project_detail' project.id %}" class="button button__accent card__button">
+                                    <span>Смотреть</span>
+                                </a>
                             </div>
                             {% endfor %}
                         </div>
