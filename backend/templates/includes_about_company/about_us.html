@@ -3,7 +3,7 @@
     <div class="container">
         <h2 class="about-us__title">О нас</h2>
         <div class="about-us__desc">
-            <p class="about-us__text">{{ about_company.company_description }}</p>
+            <div class="about-us__text description-text">{{ about_company.company_description|linebreaks }}</div>
             <div class="about-us__info">
                 <div class="about-us__info__item">
                     <div class="about-us__info__item__accent">{{ years_in_market }}</div>

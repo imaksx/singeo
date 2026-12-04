@@ -62,7 +62,7 @@
     <div class="container">
         <div class="news-content__wrapper">
             <div class="news-content__text">
-                <p class="news-content__paragraph">{{ article.text }}</p>
+                <div class="news-content__paragraph description-text">{{ article.text|linebreaks }}</div>
             </div>
             <div class="news-content__buttons">
                 <button class="button button__accent">

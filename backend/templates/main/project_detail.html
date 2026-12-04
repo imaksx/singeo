@@ -13,7 +13,9 @@
             </div>
             <div class="project__content">
                 <div class="project__desc">
-                    <p class="project__desc__paragraph">{{ project.description }}</p>
+                    <div class="description-text">
+                        {% include "includes/description.html" with text=project.description only %}
+                    </div>
                 </div>
                 <div class="project__location">
                     <span class="project__location__icon"><i class="fa-solid fa-location-dot"></i></span>

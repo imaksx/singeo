@@ -92,7 +92,7 @@
                     </a>
                     <div class="card__content">
                         <div class="card__title">{{ project.name }}</div>
-                        <div class="card__desc">{{ project.description }}</div>
+                        <div class="card__desc">{% include "includes/description.html" with text=project.description only %}</div>
                         <a href="{% url 'project_detail' project.id %}" class="button button__accent card__button">
                             <span>Смотреть</span>
                         </a>

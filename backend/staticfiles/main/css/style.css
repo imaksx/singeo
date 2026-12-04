@@ -48,7 +48,7 @@ body {
   font-size: 1.6rem;
   line-height: 2.4rem;
   font-family: "Montserrat", serif;
-  text-align: justify;
+  text-align: left;
   background-color: var(--color-light);
 }
 
@@ -321,13 +321,19 @@ button {
   width: 20px;
   height: 20px;
 
-  background-image: url(../src/icon/card_exit.svg);
+  border: 0;
+  background: transparent url(../src/icon/card_exit.svg) center / contain no-repeat;
 
   cursor: pointer;
   z-index: 10;
 }
 
+.card__desc:has(p) {
+  white-space: normal;
+}
+
 .card__desc {
+  white-space: pre-line;
   height: 7.2rem;
   margin-bottom: 1.6rem;
   overflow: hidden;
@@ -514,6 +520,7 @@ button {
 
 .header__contacts>div {
   display: flex;
+  align-items: center;
   gap: 9px;
 }
 
@@ -589,7 +596,10 @@ button {
   z-index: 20;
 } */
 
-.header__navbar__list__link:hover {
+.header__navbar__list__link:hover,
+.header__navbar__list__link:focus-visible,
+.footer__navbar__list__link:hover,
+.footer__navbar__list__link:focus-visible {
   color: var(--color-secondary);
 }
 
@@ -1248,6 +1258,10 @@ button {
   height: 100%;
 }
 
+.footer__navbar__list__link {
+  transition: color .2s var(--transition-timing-function);
+}
+
 .footer__navbar__list {
   display: flex;
   flex-direction: column;
@@ -1350,10 +1364,6 @@ button {
 }
 
 
-.news-content__paragraph {
-  text-align: justify;
-  text-indent: 8rem;
-}
 
 .news-content__buttons {
   display: flex;
@@ -1611,13 +1621,8 @@ button {
   color: var(--color-accent);
 }
 
-.project__desc {}
-
-.project__desc__paragraph {
-  font-size: 1.6rem;
-  text-align: justify;
-
-  max-width: 100%;
+.description-text p + p {
+  margin-top: .65em;
 }
 
 .project__location {

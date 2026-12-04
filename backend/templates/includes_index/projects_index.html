@@ -20,7 +20,7 @@
 
                 <div class="project__map__item__wrapper">
                     <div class="project__map__item__inner project__map__carousel card__carousel carousel card">
-                        <div class="project__map__item__button__close card__exit"></div>
+                        <button type="button" class="project__map__item__button__close card__exit" aria-label="Закрыть карточку проекта"></button>
                         
                         <div class="project__map__carousel__cards card__carousel__cards carousel__cards">
                             {% for project in region.projects.all %}
@@ -30,7 +30,7 @@
                                 </div>
                                 <div class="card__content">
                                     <div class="card__title">{{ project.name }}</div>
-                                    <div class="card__desc">{{ project.description }}</div>
+                                    <div class="card__desc">{% include "includes/description.html" with text=project.description only %}</div>
                                     <a href="{% url 'project_detail' project.id %}" class="button button__accent card__button">
                                         <span>Смотреть</span>
                                     </a>

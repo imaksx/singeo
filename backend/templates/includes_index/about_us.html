@@ -11,9 +11,7 @@
                     <h2 class="section__title company__title">
                         <a href="#" class="section__title__link company__title__link">О компании</a>
                     </h2>
-                    <p class="company__column__content">
-                        {{ about_index.description_1 }}
-                    </p>
+                    <div class="company__column__content description-text">{{ about_index.description_1|linebreaks }}</div>
                 </div>
             </div>
         </div>
@@ -21,9 +19,7 @@
             <div class="company__column company__column__left">
                 <div class="company__column__wrapper">
                     <div class="company__column__text">
-                        <p class="company__column__content">
-                            {{ about_index.description_2 }}
-                        </p>
+                        <div class="company__column__content description-text">{{ about_index.description_2|linebreaks }}</div>
                     </div>
                 </div>
             </div>

@@ -6,10 +6,9 @@
                 <img src="{{ about_company.colleagues_main_image.url }}" alt="" class="team__preview__img">
             </div>
             <div class="team__content">
-                <p class="team__content__paragraph">
-                    {{ about_company.colleagues_description }}
-                </p>
+                <div class="team__content__paragraph description-text">{{ about_company.colleagues_description|linebreaks }}</div>
             </div>
+            {% comment "Карточки направлений работ временно скрыты до утверждения." %}
             <div class="team__carousel carousel">
                 <div class="team__carousel__cards carousel__cards">
                     {% for colleague in colleagues %}
@@ -31,6 +30,7 @@
                         class="fa-solid fa-arrow-right-long"></i></div>
             </div>    
             </div>
+            {% endcomment %}
         </div>
     </div>
 </section>
