@@ -5,14 +5,10 @@
     <div class="header__wrapper">
       <div class="header__main-menu">
         <div class="header__logo">
-            <a href="{% url 'index' %}" class="header__logo_link">
-            <div class="header__logo__icon">
-                <img src="{% static 'main/src/img/logo.svg' %}" alt="Логотип" class="header__logo__img">
-            </div>
-            <div class="header__logo__text">
-              <div class="header__logo__title">синте <span class="rotate-e">e</span> гео</div>
-              <div class="header__logo__subtitle">геотехнический мониторинг</div>
-            </div>
+          <a href="{% url 'index' %}" class="header__logo_link" aria-label="Синтезгео — на главную">
+            <svg class="header__logo__img" viewBox="0 0 7566 1260" aria-hidden="true">
+              <use href="{% static 'main/src/img/logo-horizontal.svg' %}#brand"></use>
+            </svg>
           </a>
           <div class="burger">
             <span class="burger__lines"></span>

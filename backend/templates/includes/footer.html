@@ -28,17 +28,13 @@
                 </div>
             </div>
             <div class="footer__divider"></div>
-            <div class=" footer__logo">
-                <a href="/" class="footer__logo_link">
-                  <div class="footer__logo__icon">
-                    <img src="{% static 'main/src/img/logo.svg' %}" alt="Логотип" class="footer__logo__img">
-                  </div>
-                  <div class="footer__logo__text">
-                    <div class="footer__logo__title">синте <span class="rotate-e">e</span> гео</div>
-                    <div class="footer__logo__subtitle">геотехнический мониторинг</div>
-                  </div>
+            <div class="footer__logo">
+                <a href="{% url 'index' %}" class="footer__logo_link" aria-label="Синтезгео — на главную">
+                    <svg class="footer__logo__img" viewBox="0 0 6273 3847" aria-hidden="true">
+                        <use href="{% static 'main/src/img/logo-vertical.svg' %}#brand"></use>
+                    </svg>
                 </a>
-              </div>
+            </div>
         </div>
     </div>
 </footer>
