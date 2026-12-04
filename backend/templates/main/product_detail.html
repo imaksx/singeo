@@ -6,17 +6,16 @@
 <div class="identificator" data-page="product_detail"></div>
 <div class="container no-overflow">
     <section class="product">
-        <h2 class="section__title project__title">{{ product.name }}</h2>
-
-        <div class="product__wrapper">
-            <div class="product__preview">
+        <div class="detail-layout">
+            <h2 class="detail-title">{{ product.name }}</h2>
+            <div class="detail-preview">
                 {% if product.preview %}
                     <img src="{{ product.preview.url }}" alt="{{ product.name }}" class="project__preview_img">
                 {% else %}
                     <p>Изображение отсутствует</p>
                 {% endif %}
             </div>
-            <div class="product__desc">
+            <div class="detail-content">
                 <div class="description-text">
                     {% include "includes/description.html" with text=product.description only %}
                 </div>

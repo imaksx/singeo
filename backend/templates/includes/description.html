@@ -1,4 +1,4 @@
 {% load site_text %}
 {% for paragraph in text|paragraphs %}
-    <p>{{ paragraph }}</p>
+    <p{% if paragraph|slice:":2" == "- " %} class="description-list-line"{% endif %}>{{ paragraph }}</p>
 {% endfor %}

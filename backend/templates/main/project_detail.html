@@ -6,12 +6,12 @@
 <div class="identificator" data-page="project_detail"></div>  
 <div class="container no-overflow">
     <section class="project">
-        <h2 class="section__title project__title">{{ project.name }}</h2>
-        <div class="project__wrapper">
-            <div class="project__preview">
+        <div class="detail-layout">
+            <h2 class="detail-title">{{ project.name }}</h2>
+            <div class="detail-preview">
                 <img src="{{ project.image.url }}" alt="{{ project.name }}" class="project__preview_img">
             </div>
-            <div class="project__content">
+            <div class="detail-content">
                 <div class="project__desc">
                     <div class="description-text">
                         {% include "includes/description.html" with text=project.description only %}
