@@ -1,0 +1,24 @@
+.region-map-picker__map {
+  position: relative;
+  max-width: 960px;
+  margin-bottom: 20px;
+  cursor: crosshair;
+}
+
+.region-map-picker__map img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.region-map-picker__marker {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background-color: #3567a8;
+  box-shadow: 0 0 0 2px #172448;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}

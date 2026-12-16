@@ -1,0 +1,20 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+    {% if perms.content.change_aboutindex and about_index %}
+        <div class="module">
+            <h2>Режим технических работ</h2>
+            <form method="post" action="{% url 'admin:content_aboutindex_maintenance_mode' %}">
+                {% csrf_token %}
+                <p>
+                    <label>
+                        <input type="checkbox" name="maintenance_mode"{% if about_index.maintenance_mode %} checked{% endif %}>
+                        Показывать сообщение о технических работах на публичных страницах
+                    </label>
+                    <input type="submit" value="Сохранить">
+                </p>
+            </form>
+        </div>
+    {% endif %}
+    {{ block.super }}
+{% endblock %}

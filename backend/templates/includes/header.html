@@ -6,9 +6,8 @@
       <div class="header__main-menu">
         <div class="header__logo">
           <a href="{% url 'index' %}" class="header__logo_link" aria-label="Синтезгео — на главную">
-            <svg class="header__logo__img" viewBox="0 0 7566 1260" aria-hidden="true">
-              <use href="{% static 'main/src/img/logo-horizontal.svg' %}#brand"></use>
-            </svg>
+            <img class="header__logo__img" src="{% static 'main/src/img/logo-horizontal.svg' %}?v=2" alt="">
+            <img class="header__logo__img header__logo__img--light" src="{% static 'main/src/img/logo-horizontal-light.svg' %}" alt="">
           </a>
           <div class="burger">
             <span class="burger__lines"></span>

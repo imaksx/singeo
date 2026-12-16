@@ -138,6 +138,7 @@ class Product(models.Model):
     class Meta:
         verbose_name = "Продукт"
         verbose_name_plural = "Продукты"
+        ordering = ["name"]
 
     def __str__(self):
         return self.name
@@ -241,6 +242,11 @@ class AboutIndex(models.Model):
     )
     description_2 = models.TextField(
         verbose_name="Описание 'О компании' для второго блока главной страницы"
+    )
+    maintenance_mode = models.BooleanField(
+        default=False,
+        verbose_name="Режим технических работ",
+        help_text="На всех публичных страницах появится сообщение о технических работах. Админка останется доступной.",
     )
 
     def __str__(self):
