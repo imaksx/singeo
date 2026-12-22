@@ -99,9 +99,9 @@ YourNamespace = {
         res.products.forEach((item) => {
           newCard += `
                 <div class="card ">
-                      <div class="card__prev">
+                      <a href="${item.detail_url}" class="card__prev">
                         <img src="${item.preview}" alt="card__prev-img">
-                      </div>
+                      </a>
                       <div class="card__content ">
                         <div class="card__title">${item.name}
                         </div>
@@ -324,9 +324,9 @@ YourNamespace = {
         res.news.forEach((item) => {
           newCard += `
                 <div class="card ">
-                      <div class="card__prev">
-                        <img src="${item.image_url}" alt="card__prev-img">
-                      </div>
+                      <a href="${item.detail_url}" class="card__prev">
+                        ${item.image_url ? `<img src="${item.image_url}" alt="card__prev-img" class="news-image">` : "<p>Нет изображений</p>"}
+                      </a>
                       <div class="card__content ">
                         <div class="card__timestamp">${item.pub_date}</div>
                         <div class="card__title card__title_news">${item.name}
