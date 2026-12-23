@@ -30,9 +30,9 @@
                 <div class="projects__filters__dropdown filters__dropdown">
                     {% for tag in object_tags %}
                     <div class="projects__filters__item filters__item">
-                        <input type="checkbox" class="projects__filter__item__checkbox filter__item__checkbox" 
+                        <input type="checkbox" id="filter-object-{{ tag.id }}" class="projects__filter__item__checkbox filter__item__checkbox" 
                                data-filter-type="object" data-filter-id="{{ tag.id }}">
-                        <label class="projects__filters__item__text filters__item__text">
+                        <label for="filter-object-{{ tag.id }}" class="projects__filters__item__text filters__item__text">
                             {{ tag.name }}
                         </label>
                     </div>
@@ -48,9 +48,9 @@
                 <div class="projects__filters__dropdown filters__dropdown">
                     {% for tag in industry_tags %}
                     <div class="projects__filters__item filters__item">
-                        <input type="checkbox" class="projects__filter__item__checkbox filter__item__checkbox" 
+                        <input type="checkbox" id="filter-industry-{{ tag.id }}" class="projects__filter__item__checkbox filter__item__checkbox" 
                                data-filter-type="industry" data-filter-id="{{ tag.id }}">
-                        <label class="projects__filters__item__text filters__item__text">
+                        <label for="filter-industry-{{ tag.id }}" class="projects__filters__item__text filters__item__text">
                             {{ tag.name }}
                         </label>
                     </div>
@@ -67,9 +67,9 @@
                 <div class="projects__filters__dropdown filters__dropdown">
                     {% for product in products_used_in_projects %}
                     <div class="projects__filters__item filters__item">
-                        <input type="checkbox" class="projects__filter__item__checkbox filter__item__checkbox" 
-                            data-filter-type="projects" data-filter-id="{{ product.id }}">
-                        <label class="projects__filters__item__text filters__item__text">
+                        <input type="checkbox" id="filter-product-{{ product.id }}" class="projects__filter__item__checkbox filter__item__checkbox" 
+                            data-filter-type="product" data-filter-id="{{ product.id }}">
+                        <label for="filter-product-{{ product.id }}" class="projects__filters__item__text filters__item__text">
                             {{ product.name }}
                         </label>
                     </div>
@@ -103,76 +103,4 @@
         </div>
     </div>
 </section>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const filterCheckboxes = document.querySelectorAll('.filter__item__checkbox');
-        const projectsContainer = document.getElementById('projects-container');
-        const projectCards = projectsContainer.querySelectorAll('.card');
-        
-        // Добавляем обработчики событий для всех чекбоксов
-        filterCheckboxes.forEach(checkbox => {
-            checkbox.addEventListener('change', filterProjects);
-        });
-        
-        function filterProjects() {
-            // Получаем выбранные фильтры
-            const selectedFilters = {
-                object: [],
-                industry: [],
-                product: []
-            };
-            
-            document.querySelectorAll('.filter__item__checkbox:checked').forEach(checkbox => {
-                const type = checkbox.dataset.filterType;
-                const id = checkbox.dataset.filterId;
-                selectedFilters[type].push(id);
-            });
-            
-            // Фильтруем проекты
-            projectCards.forEach(card => {
-                const objectTags = card.dataset.objectTags.split(',').filter(Boolean);
-                const industryTags = card.dataset.industryTags.split(',').filter(Boolean);
-                const products = card.dataset.products.split(',').filter(Boolean);
-                
-                // Проверяем соответствие фильтрам
-                const matchesObject = selectedFilters.object.length === 0 || 
-                                     selectedFilters.object.some(id => objectTags.includes(id));
-                
-                const matchesIndustry = selectedFilters.industry.length === 0 || 
-                                       selectedFilters.industry.some(id => industryTags.includes(id));
-                
-                const matchesProduct = selectedFilters.product.length === 0 || 
-                                      selectedFilters.product.some(id => products.includes(id));
-                
-                // Показываем/скрываем карточку в зависимости от соответствия фильтрам
-                if (matchesObject && matchesIndustry && matchesProduct) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-    });
-    </script>
-    {% endblock %}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+{% endblock %}

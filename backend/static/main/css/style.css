@@ -785,10 +785,6 @@ button {
   background: var(--color-light);
 }
 
-.news__carousel__pagination * {
-  display: none;
-}
-
 .banner__wrapper {
   display: flex;
   flex-direction: column;

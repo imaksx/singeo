@@ -100,7 +100,7 @@ YourNamespace = {
           newCard += `
                 <div class="card ">
                       <a href="${item.detail_url}" class="card__prev">
-                        <img src="${item.preview}" alt="card__prev-img">
+                        ${item.preview ? `<img src="${item.preview}" alt="card__prev-img">` : "<p>Изображение отсутствует</p>"}
                       </a>
                       <div class="card__content ">
                         <div class="card__title">${item.name}
@@ -148,111 +148,69 @@ YourNamespace = {
       const body = document.querySelector("body");
       const filters = document.querySelector(".projects__filters");
       const projectsObjects = [];
-      let activeFilters = {
-        objects: [],
-        industry: [],
-        products: [],
-      };
-      const projects = document.querySelectorAll(".card");
+      const projects = document.querySelectorAll("#projects-container .card");
 
       projects.forEach((project) => {
-        let objects = project.getAttribute("data-object-tags").split(",");
-        let industry = project.getAttribute("data-industry-tags").split(",");
-        let products = project.getAttribute("data-products").split(",");
-        objects.pop();
-        industry.pop();
-        products.pop();
+        const objects = (project.getAttribute("data-object-tags") || "").split(",").filter(Boolean);
+        const industry = (project.getAttribute("data-industry-tags") || "").split(",").filter(Boolean);
+        const products = (project.getAttribute("data-products") || "").split(",").filter(Boolean);
 
-        let tags = {
+        projectsObjects.push({
           project,
           objects,
           industry,
           products,
-        };
-
-        projectsObjects.push(tags);
+        });
       });
 
       filters.addEventListener("click", (e) => {
-        if (
-          !e.target.closest(".projects__filters__area") ||
-          (e.target.closest(".projects__filters__dropdown") && !e.target.classList.contains("projects__filters__item__text"))
-        ) {
+        if (!e.target.closest(".projects__filters__area") || e.target.closest(".projects__filters__dropdown")) {
           return;
         }
 
-        if (e.target.classList.contains("projects__filters__item__text")) {
-          const item = e.target;
-          const tagName = item.innerText;
-          item.previousElementSibling.checked = item.previousElementSibling.checked ? false : true;
-
-          if (item.previousElementSibling.getAttribute("data-filter-type") == "object") {
-            if (activeFilters.objects.includes(item.previousElementSibling.getAttribute("data-filter-id"))) {
-              let i = activeFilters.objects.indexOf(item.previousElementSibling.getAttribute("data-filter-id"));
-              activeFilters.objects.splice(i, 1);
-            } else {
-              activeFilters.objects.push(item.previousElementSibling.getAttribute("data-filter-id"));
-            }
-          } else if (item.previousElementSibling.getAttribute("data-filter-type") == "industry") {
-            if (activeFilters.industry.includes(item.previousElementSibling.getAttribute("data-filter-id"))) {
-              let i = activeFilters.industry.indexOf(item.previousElementSibling.getAttribute("data-filter-id"));
-              activeFilters.industry.splice(i, 1);
-            } else {
-              activeFilters.industry.push(item.previousElementSibling.getAttribute("data-filter-id"));
-            }
-          } else if (item.previousElementSibling.getAttribute("data-filter-type") == "projects") {
-            if (activeFilters.products.includes(item.previousElementSibling.getAttribute("data-filter-id"))) {
-              let i = activeFilters.products.indexOf(item.previousElementSibling.getAttribute("data-filter-id"));
-              activeFilters.products.splice(i, 1);
-            } else {
-              activeFilters.products.push(item.previousElementSibling.getAttribute("data-filter-id"));
-            }
-          } else {
-            console.log("nothing");
-          }
-
-          checkFilters();
-          return;
-        }
-
-        let target = e.target.closest(".projects__filters__area");
-
+        const target = e.target.closest(".projects__filters__area");
         target.classList.toggle("active");
-
-        showDropDown();
       });
 
-      function showDropDown(item) { }
+      filters.addEventListener("change", (e) => {
+        if (!e.target.classList.contains("filter__item__checkbox")) {
+          return;
+        }
+        checkFilters();
+      });
+
       function checkFilters() {
-        projectsObjects.forEach((item) => {
-          let { project, objects, industry, products } = item;
-          let boolObjects = true,
-            boolIndustry = true,
-            boolProducts = true;
+        const selectedFilters = {
+          object: [],
+          industry: [],
+          product: [],
+        };
 
-          activeFilters.objects.forEach((tag) => {
-            if (!objects.includes(tag)) {
-              boolObjects = false;
-            }
-          });
-          activeFilters.industry.forEach((tag) => {
-            if (!industry.includes(tag)) {
-              boolIndustry = false;
-            }
-          });
-          activeFilters.products.forEach((tag) => {
-            if (!products.includes(tag)) {
-              boolProducts = false;
-            }
-          });
-
-          if (boolObjects && boolIndustry && boolProducts) {
-            project.style.display = "flex";
-          } else {
-            project.style.display = "none";
+        filters.querySelectorAll(".filter__item__checkbox:checked").forEach((checkbox) => {
+          const type = checkbox.dataset.filterType;
+          const id = checkbox.dataset.filterId;
+          if (selectedFilters[type]) {
+            selectedFilters[type].push(id);
           }
         });
+
+        projectsObjects.forEach(({ project, objects, industry, products }) => {
+          const matchesObject =
+            selectedFilters.object.length === 0 ||
+            selectedFilters.object.some((tag) => objects.includes(tag));
+          const matchesIndustry =
+            selectedFilters.industry.length === 0 ||
+            selectedFilters.industry.some((tag) => industry.includes(tag));
+          const matchesProduct =
+            selectedFilters.product.length === 0 ||
+            selectedFilters.product.some((tag) => products.includes(tag));
+
+          project.style.display = matchesObject && matchesIndustry && matchesProduct ? "" : "none";
+        });
       }
+
+      checkFilters();
+
       body.addEventListener("click", (e) => {
         if (!e.target.closest(".filters__area")) {
           let filters = document.querySelectorAll(".filters__area.active");

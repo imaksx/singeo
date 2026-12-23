@@ -29,7 +29,11 @@
                             {% for project in region.projects.all %}
                             <div class="project__map__card carousel-item card">
                                 <div class="project__map__item__preview">
-                                    <img src="{{ project.image.url }}" alt="{{ project.name }}">
+                                    {% if project.image %}
+                                        <img src="{{ project.image.url }}" alt="{{ project.name }}">
+                                    {% else %}
+                                        <p>Изображение отсутствует</p>
+                                    {% endif %}
                                 </div>
                                 <div class="card__content">
                                     <div class="card__title">{{ project.name }}</div>

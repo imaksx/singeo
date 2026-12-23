@@ -2,9 +2,11 @@
     <div class="container">
         <h2 class="section__title team__title">Команда</h2>
         <div class="team__inner">
+            {% if about_company.colleagues_main_image %}
             <div class="team__preview">
                 <img src="{{ about_company.colleagues_main_image.url }}" alt="" class="team__preview__img">
             </div>
+            {% endif %}
             <div class="team__content">
                 <div class="team__content__paragraph description-text">{{ about_company.colleagues_description|linebreaks }}</div>
             </div>

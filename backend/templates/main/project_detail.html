@@ -9,7 +9,11 @@
         <div class="detail-layout">
             <h2 class="detail-title">{{ project.name }}</h2>
             <div class="detail-preview">
-                <img src="{{ project.image.url }}" alt="{{ project.name }}" class="project__preview_img">
+                {% if project.image %}
+                    <img src="{{ project.image.url }}" alt="{{ project.name }}" class="project__preview_img">
+                {% else %}
+                    <p>Изображение отсутствует</p>
+                {% endif %}
             </div>
             <div class="detail-content">
                 <div class="project__desc">
@@ -28,11 +32,7 @@
 
     <section class="products">
         <div class="container">
-            <h2 class="section__title products__title">
-                <a href="./products.html" class="section__title__link about-us__title__link">
-                    В проекте было использовано
-                </a>
-            </h2>
+            <h2 class="section__title products__title">В проекте было использовано</h2>
             <div class="products__carousel carousel">
                 <div class="products__carousel__cards carousel__cards">
                     {% for product in project.related_products.all %}

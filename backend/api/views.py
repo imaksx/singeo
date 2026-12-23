@@ -225,7 +225,7 @@ def product_view_paginator(request, page=1):
         checker = False
 
     for product in product_list[slicer : (slicer + 12)]:
-        image_url = product.preview.url
+        image_url = product.preview.url if product.preview else None
         product_data.append(
             {
                 "name": product.name,
