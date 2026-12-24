@@ -321,10 +321,68 @@ YourNamespace = {
   news_detail: {
     init: function () {
       const copyButton = document.querySelector(".news-content__buttons .button");
+      if (!copyButton) {
+        return;
+      }
 
-      copyButton.addEventListener("click", () => {
+      const label = copyButton.querySelector("span") || copyButton;
+      let resetTimer = null;
+
+      function setButtonLabel(iconClass, text) {
+        label.replaceChildren();
+        const icon = document.createElement("i");
+        icon.className = iconClass;
+        label.append(icon, document.createTextNode(" " + text));
+      }
+
+      function fallbackCopy(text) {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.top = "0";
+        textarea.style.left = "0";
+        textarea.style.opacity = "0";
+        textarea.style.pointerEvents = "none";
+        document.body.appendChild(textarea);
+        try {
+          textarea.focus({ preventScroll: true });
+          textarea.select();
+          textarea.setSelectionRange(0, text.length);
+          if (!document.execCommand("copy")) {
+            throw new Error("execCommand copy failed");
+          }
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          try {
+            await navigator.clipboard.writeText(text);
+            return;
+          } catch (_) {
+            // Fall back to execCommand when Clipboard API is blocked or unavailable.
+          }
+        }
+        fallbackCopy(text);
+      }
+
+      copyButton.addEventListener("click", async () => {
         const currentUrl = window.location.href;
-        navigator.clipboard.writeText(currentUrl);
+        try {
+          await copyText(currentUrl);
+          setButtonLabel("fa-solid fa-check", "Скопировано");
+        } catch (err) {
+          console.error("Ошибка копирования ссылки:", err);
+          setButtonLabel("fa-solid fa-triangle-exclamation", "Не удалось скопировать");
+        }
+
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          setButtonLabel("fa-solid fa-share-nodes", "Поделиться");
+        }, 2000);
       });
     },
   },

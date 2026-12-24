@@ -1502,6 +1502,7 @@ button {
 .filters__dropdown {
   cursor: default;
   position: absolute;
+  z-index: 5;
   display: flex;
   top: 100%;
   left: -2px;
@@ -1521,6 +1522,7 @@ button {
 
   transform: scaleY(0%);
   opacity: 0;
+  pointer-events: none;
 
   transform-origin: top;
   transition-duration: var(--transition-duration);
@@ -1563,6 +1565,7 @@ button {
 .filters__area.active .filters__dropdown {
   transform: scaleY(100%);
   opacity: 1;
+  pointer-events: auto;
 }
 
 .product__filters__item,
