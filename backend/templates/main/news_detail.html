@@ -15,7 +15,7 @@
         <div class="carousel-item news__carousel-item">
             <div class="news__carousel-item__wrapper">
                 <div class="news__banner__background">
-                    <video controls class="news-content__article-video" autoplay muted loop>
+                    <video class="news-content__article-video" autoplay muted loop playsinline>
                         <source src="{{ article.video.url }}" type="video/mp4">
                         Ваш браузер не поддерживает видео.
                     </video>
@@ -49,6 +49,22 @@
             </div>
             </div>
         {% endfor %}
+
+        {% if not article.video and not article.images.exists %}
+        <div class="carousel-item news__carousel-item">
+            <div class="news__carousel-item__wrapper">
+                <div class="news__banner__background banner__inner__img--placeholder"></div>
+                <div class="container">
+                    <div class="banner__wrapper">
+                        <div class="banner__timestamp">{{ article.pub_date }}</div>
+                        <div class="banner__title">
+                            {{ article.name }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
 
       </div>
       <div class="news__carousel__pagination carousel__pagination carousel__pagination_point">

@@ -21,10 +21,12 @@
                         {% include "includes/description.html" with text=project.description only %}
                     </div>
                 </div>
+                {% if project.location %}
                 <div class="project__location">
                     <span class="project__location__icon"><i class="fa-solid fa-location-dot"></i></span>
                     <span class="project__location__text">{{ project.location }}</span>
                 </div>
+                {% endif %}
                 <!-- Отображение тегов для типа проекта -->
             </div>
         </div>

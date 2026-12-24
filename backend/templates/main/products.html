@@ -33,13 +33,13 @@
                             <p>Изображение отсутствует</p>
                         {% endif %}
                     </a>
-                    <a class="card__content">
+                    <div class="card__content">
                         <div class="card__title">{{ product.name }}</div>
                         <div class="card__desc">{{ product.short_description }}</div>
                         <a href="{% url 'product_detail' product.id %}" class="button button__accent card__button">
                             <span>Смотреть</span>
                         </a>
-                    </a>
+                    </div>
                 </div>
                 {% endfor %}
             </div>

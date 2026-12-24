@@ -90,46 +90,105 @@ YourNamespace = {
     init: function () {
       const moreButton = document.querySelector(".products__button__more");
       const productsRow = document.querySelector(".products__row");
-      if (moreButton)
-      {let counter = 1;
+      if (!moreButton || !productsRow) {
+        return;
+      }
+
+      let counter = 1;
+      let isLoading = false;
+      let prefetchedPage = null;
+
+      async function getProducts(page) {
+        const res = await fetch(`ajax/${page}`, { method: "GET" });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        return res.json();
+      }
+
+      function createProductCard(item) {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const previewLink = document.createElement("a");
+        previewLink.href = item.detail_url || "#";
+        previewLink.className = "card__prev";
+        if (item.preview) {
+          const img = document.createElement("img");
+          img.src = item.preview;
+          img.alt = "card__prev-img";
+          previewLink.appendChild(img);
+        } else {
+          const placeholder = document.createElement("p");
+          placeholder.textContent = "Изображение отсутствует";
+          previewLink.appendChild(placeholder);
+        }
+
+        const content = document.createElement("div");
+        content.className = "card__content";
+
+        const title = document.createElement("div");
+        title.className = "card__title";
+        title.textContent = item.name || "";
+
+        const desc = document.createElement("div");
+        desc.className = "card__desc";
+        desc.textContent = item.short_description || "";
+
+        const button = document.createElement("a");
+        button.href = item.detail_url || "#";
+        button.className = "button button__accent card__button";
+        const span = document.createElement("span");
+        span.textContent = "Смотреть";
+        button.appendChild(span);
+
+        content.append(title, desc, button);
+        card.append(previewLink, content);
+        return card;
+      }
+
+      moreButton.style.display = "none";
+      getProducts(counter)
+        .then((data) => {
+          const items = Array.isArray(data.products) ? data.products : [];
+          if (items.length > 0) {
+            prefetchedPage = data;
+            moreButton.style.display = "";
+          }
+        })
+        .catch(() => {
+          moreButton.style.display = "";
+        });
+
       moreButton.addEventListener("click", async () => {
-        let res = await getProducts();
-        let newCard = "";
-        console.log('Перед forEach', res);
-        res.products.forEach((item) => {
-          newCard += `
-                <div class="card ">
-                      <a href="${item.detail_url}" class="card__prev">
-                        ${item.preview ? `<img src="${item.preview}" alt="card__prev-img">` : "<p>Изображение отсутствует</p>"}
-                      </a>
-                      <div class="card__content ">
-                        <div class="card__title">${item.name}
-                        </div>
-                        <div class="card__desc">${item.short_description}</div>
-                        <a href="${item.detail_url}" class="button button__accent card__button">
-                          <span>
-                            Смотреть
-                          </span>
-                        </a>
-                      </div>
-                    </div>
-                `;
-        });
+        if (isLoading) {
+          return;
+        }
+        isLoading = true;
+        moreButton.disabled = true;
 
-        productsRow.innerHTML += newCard;
-        if (res.checker == false) moreButton.style.display = "None";
-        counter += 1;
+        try {
+          const res = prefetchedPage || (await getProducts(counter));
+          prefetchedPage = null;
+
+          const items = Array.isArray(res.products) ? res.products : [];
+          const fragment = document.createDocumentFragment();
+          items.forEach((item) => {
+            fragment.appendChild(createProductCard(item));
+          });
+          productsRow.appendChild(fragment);
+
+          if (!res.checker || items.length === 0) {
+            moreButton.style.display = "none";
+          }
+          counter += 1;
+        } catch (err) {
+          console.error("Ошибка загрузки продуктов:", err);
+        } finally {
+          isLoading = false;
+          moreButton.disabled = false;
+        }
       });
-
-      let getProducts = async function () {
-        const url = `ajax/${counter}`;
-        let res = await fetch(url, {
-          method: "GET",
-        });
-
-        let products = res.json();
-        return products;
-      };}
     },
   },
   product_detail: {
@@ -273,47 +332,110 @@ YourNamespace = {
     init: function () {
       const moreButton = document.querySelector(".news__button__more");
       const newsRow = document.querySelector(".news__row");
-      if (moreButton)
-      {let counter = 1;
+      if (!moreButton || !newsRow) {
+        return;
+      }
+
+      let counter = 1;
+      let isLoading = false;
+      let prefetchedPage = null;
+
+      async function getNews(page) {
+        const res = await fetch(`ajax/${page}`, { method: "GET" });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        return res.json();
+      }
+
+      function createNewsCard(item) {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const previewLink = document.createElement("a");
+        previewLink.href = item.detail_url || "#";
+        previewLink.className = "card__prev";
+        if (item.image_url) {
+          const img = document.createElement("img");
+          img.src = item.image_url;
+          img.alt = "card__prev-img";
+          img.className = "news-image";
+          previewLink.appendChild(img);
+        } else {
+          const placeholder = document.createElement("p");
+          placeholder.textContent = "Нет изображений";
+          previewLink.appendChild(placeholder);
+        }
+
+        const content = document.createElement("div");
+        content.className = "card__content";
+
+        const timestamp = document.createElement("div");
+        timestamp.className = "card__timestamp";
+        timestamp.textContent = item.pub_date || "";
+
+        const title = document.createElement("div");
+        title.className = "card__title card__title_news";
+        title.textContent = item.name || "";
+
+        const desc = document.createElement("div");
+        desc.className = "card__desc";
+        desc.textContent = item.text || "";
+
+        const button = document.createElement("a");
+        button.href = item.detail_url || "#";
+        button.className = "button button__accent__light card__button";
+        const span = document.createElement("span");
+        span.textContent = "Читать дальше";
+        button.appendChild(span);
+
+        content.append(timestamp, title, desc, button);
+        card.append(previewLink, content);
+        return card;
+      }
+
+      moreButton.style.display = "none";
+      getNews(counter)
+        .then((data) => {
+          const items = Array.isArray(data.news) ? data.news : [];
+          if (items.length > 0) {
+            prefetchedPage = data;
+            moreButton.style.display = "";
+          }
+        })
+        .catch(() => {
+          moreButton.style.display = "";
+        });
+
       moreButton.addEventListener("click", async () => {
-        let res = await getNews();
-        let newCard = "";
-        console.log('Перед forEach', res);
-        res.news.forEach((item) => {
-          newCard += `
-                <div class="card ">
-                      <a href="${item.detail_url}" class="card__prev">
-                        ${item.image_url ? `<img src="${item.image_url}" alt="card__prev-img" class="news-image">` : "<p>Нет изображений</p>"}
-                      </a>
-                      <div class="card__content ">
-                        <div class="card__timestamp">${item.pub_date}</div>
-                        <div class="card__title card__title_news">${item.name}
-                        </div>
-                        <div class="card__desc">${item.text}</div>
-                        <a href="${item.detail_url}" class="button button__accent__light card__button">
-                          <span>
-                            Читать дальше
-                          </span>
-                        </a>
-                      </div>
-                    </div>
-                `;
-        });
+        if (isLoading) {
+          return;
+        }
+        isLoading = true;
+        moreButton.disabled = true;
 
-        newsRow.innerHTML += newCard;
-        if (res.checker == false) moreButton.style.display = "None";
-        counter += 1;
+        try {
+          const res = prefetchedPage || (await getNews(counter));
+          prefetchedPage = null;
+
+          const items = Array.isArray(res.news) ? res.news : [];
+          const fragment = document.createDocumentFragment();
+          items.forEach((item) => {
+            fragment.appendChild(createNewsCard(item));
+          });
+          newsRow.appendChild(fragment);
+
+          if (!res.checker || items.length === 0) {
+            moreButton.style.display = "none";
+          }
+          counter += 1;
+        } catch (err) {
+          console.error("Ошибка загрузки новостей:", err);
+        } finally {
+          isLoading = false;
+          moreButton.disabled = false;
+        }
       });
-
-      let getNews = async function () {
-        const url = `ajax/${counter}`;
-        let res = await fetch(url, {
-          method: "GET",
-        });
-
-        let news = res.json();
-        return news;
-      };}
     },
   },
 };

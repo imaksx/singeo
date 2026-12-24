@@ -36,27 +36,31 @@
                         </div>
                     {% endif %}
 
-                    {% if product.applying_object %}
+                    {% if product.applying_objects.exists %}
                         <div class="product__props">
                             <div class="product__props__title">Объект применения
                                 <i class="fa-solid fa-chevron-down"></i>
                             </div>
                             <div class="product__props__dropdown">
                                 <ul class="product__props__list">
-                                    <li class="product__props__list__item">{{ product.applying_object }}</li>
+                                    {% for obj in product.applying_objects.all %}
+                                        <li class="product__props__list__item">{{ obj.name }}</li>
+                                    {% endfor %}
                                 </ul>
                             </div>
                         </div>
                     {% endif %}
 
-                    {% if product.sphere %}
+                    {% if product.industries.exists %}
                         <div class="product__props">
                             <div class="product__props__title">Отрасль
                                 <i class="fa-solid fa-chevron-down"></i>
                             </div>
                             <div class="product__props__dropdown">
                                 <ul class="product__props__list">
-                                    <li class="product__props__list__item">{{ product.sphere }}</li>
+                                    {% for industry in product.industries.all %}
+                                        <li class="product__props__list__item">{{ industry.name }}</li>
+                                    {% endfor %}
                                 </ul>
                             </div>
                         </div>
@@ -103,10 +107,12 @@
                                     {% include "includes/description.html" with text=project.description only %}
                                 </div>
                             </div>
+                            {% if project.location %}
                             <div class="project__location">
                                 <span class="project__location__icon"><i class="fa-solid fa-location-dot"></i></span>
                                 <span class="project__location__text">{{ project.location }}</span>
                             </div>
+                            {% endif %}
                         </div>
                     </div>
                 </div>
