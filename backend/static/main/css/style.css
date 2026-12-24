@@ -1,4 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../src/maintenance/montserrat-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../src/maintenance/montserrat-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 @font-face {
   font-family: "Nasalization";
@@ -47,7 +63,7 @@ html {
 body {
   font-size: 1.6rem;
   line-height: 2.4rem;
-  font-family: "Montserrat", serif;
+  font-family: "Montserrat", sans-serif;
   text-align: left;
   background-color: var(--color-light);
 }
@@ -962,7 +978,9 @@ button {
 
 .sertificates__inner {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  row-gap: 2.4rem;
 
   width: 100%;
   padding: 3.2rem 0;
@@ -2199,6 +2217,7 @@ button {
 
   .sertificates__inner {
     display: flex;
+    flex-wrap: nowrap;
     justify-content: space-between;
 
     width: 100%;
@@ -2750,8 +2769,11 @@ button {
   }
 
   .projects {
-    padding-top: 135px;
     padding-inline: 3.6rem;
+  }
+
+  .identificator + .projects {
+    padding-top: 135px;
   }
 
   .projects__filters {
@@ -2811,7 +2833,7 @@ button {
     flex-direction: column;
   }
 
-  .products {
+  .identificator + .products {
     padding-top: 135px;
   }
 
@@ -2824,7 +2846,7 @@ button {
     object-fit: cover;
   }
 
-  .project {
+  .project:not(.product-project) {
     padding-top: 95px;
   }
 

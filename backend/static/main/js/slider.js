@@ -17,11 +17,18 @@ function initSlider(carousel) {
     track.scrollTo({ left: stops[index], behavior: "smooth" });
   }
 
+  function findLastIndex(items, predicate) {
+    for (let index = items.length - 1; index >= 0; index -= 1) {
+      if (predicate(items[index], index, items)) return index;
+    }
+    return -1;
+  }
+
   function step(direction, wrap = false) {
     const position = track.scrollLeft;
     const target = direction > 0
       ? stops.findIndex(left => left > position + tolerance)
-      : stops.findLastIndex(left => left < position - tolerance);
+      : findLastIndex(stops, left => left < position - tolerance);
     if (target >= 0) moveTo(target);
     else if (wrap) moveTo(direction > 0 ? 0 : stops.length - 1);
   }
