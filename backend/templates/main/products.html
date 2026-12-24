@@ -4,23 +4,11 @@
 
 {% block title %}Продукция - Singeo{% endblock %}
 
-
-{% block extra_styles %}
-    <link rel="stylesheet" href="{% static 'main/css/products.css' %}">
-{% endblock %}
-
-
-{% block extra_scripts %}
-    <script src="{% static 'main/js/products.js' %}" defer></script>
-{% endblock %}
-
 {% block content %}
 <div class="identificator" data-page="products"></div>  
 <section class="products">
     <div class="container no-overflow">
-        <h2 class="section__title products__title">
-            <a href="#" class="section__title__link">Продукция</a>
-        </h2>
+        <h1 class="section__title products__title">Продукция</h1>
 
         <div class="products__grid">
             <div class="products__row">
@@ -28,7 +16,7 @@
                 <div class="card">
                     <a href="{% url 'product_detail' product.id %}"  class="card__prev">
                         {% if product.preview %}
-                            <img src="{{ product.preview.url }}" alt="card__prev-img">
+                            <img src="{{ product.preview.url }}" alt="{{ product.name }}">
                         {% else %}
                             <p>Изображение отсутствует</p>
                         {% endif %}

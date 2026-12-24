@@ -4,21 +4,11 @@
 
 {% block title %}Проекты - Singeo{% endblock %}
 
-{% block extra_styles %}
-    <link rel="stylesheet" href="{% static 'main/css/projects.css' %}">
-{% endblock %}
-
-{% block extra_scripts %}
-    <script src="{% static 'main/js/projects.js' %}" defer></script>
-{% endblock %}
-
 {% block content %}
 <div class="identificator" data-page="projects"></div>  
 <section class="projects">
     <div class="container no-overflow">
-        <h2 class="section__title projects__title">
-            <a href="#" class="section__title__link">Проекты</a>
-        </h2>
+        <h1 class="section__title projects__title">Проекты</h1>
 
         <div class="projects__filters filters">
             <!-- Фильтр по объекту применения -->
@@ -87,7 +77,9 @@
                      data-products="{% for product in project.related_products.all %}{{ product.id }},{% endfor %}">
                     <a href="{% url 'project_detail' project.id %}" class="card__prev">
                         {% if project.image %}
-                        <img src="{{ project.image.url }}" alt="card__prev-img">
+                        <img src="{{ project.image.url }}" alt="{{ project.name }}">
+                        {% else %}
+                        <p>Изображение отсутствует</p>
                         {% endif %}
                     </a>
                     <div class="card__content">

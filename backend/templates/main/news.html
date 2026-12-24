@@ -4,21 +4,13 @@
 
 {% block title %}Новости - Singeo{% endblock %}
 
-{% block extra_styles %}
-    <link rel="stylesheet" href="{% static 'main/css/news.css' %}">
-{% endblock %}
-
-{% block extra_scripts %}
-    <script src="{% static 'main/js/news.js' %}" defer></script>
-{% endblock %}
-
 {% block content %}
 <div class="identificator" data-page="news"></div>  
 
 {% if latest_news %}
 <section class="banner">
     {% if latest_news.video %}
-    <video class="banner__inner__img" autoplay muted loop>
+    <video class="banner__inner__img" autoplay muted loop playsinline>
         <source src="{{ latest_news.video.url }}" type="video/mp4">
         Ваш браузер не поддерживает видео.
     </video>
@@ -33,7 +25,7 @@
         <div class="banner__wrapper">
             <div class="banner__timestamp">{{ latest_news.pub_date }}</div>
             <div class="banner__title">
-                <a>{{ latest_news.name }}</a>
+                <a href="{% url 'news_detail' latest_news.id %}">{{ latest_news.name }}</a>
             </div>
             <a href="{% url 'news_detail' latest_news.id %}" class="button button__accent banner__button">
                 <span>Перейти к новости</span>
@@ -45,11 +37,7 @@
 
 <section class="news">
     <div class="container no-overflow">
-        <h2 class="section__title news__title">
-            <a href="#" class="section__title__link">
-                Новости
-            </a>
-        </h2>
+        <h1 class="section__title news__title">Новости</h1>
 
         <div class="news__grid">
             <div class="news__row">
@@ -57,7 +45,11 @@
                     <div class="card">
                         <a href="{% url 'news_detail' article.id %}" class="card__prev">
                             {% if article.images.count > 0 %}
-                                <img src="{{ article.images.first.image.url }}" alt="card__prev-img" class="news-image">
+                                <img src="{{ article.images.first.image.url }}" alt="{{ article.name }}" class="news-image">
+                            {% elif article.video %}
+                                <video class="news-image" muted preload="metadata" playsinline>
+                                    <source src="{{ article.video.url }}" type="video/mp4">
+                                </video>
                             {% else %}
                                 <p>Нет изображений</p>
                             {% endif %}
@@ -89,8 +81,11 @@
     </div>
 </section>
 {% else %}
-    <div>
-        <p>Пока новостей нет</p>
-    </div>
+    <section class="news news--empty">
+        <div class="container">
+            <h1 class="section__title news__title">Новости</h1>
+            <p>Пока новостей нет</p>
+        </div>
+    </section>
 {% endif %}
 {% endblock %}

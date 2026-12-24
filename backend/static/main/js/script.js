@@ -1,14 +1,22 @@
+function onReady(callback) {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", callback);
+  } else {
+    callback();
+  }
+}
+
 YourNamespace = {
   index: {
     init: function () {
-      document.addEventListener("DOMContentLoaded", () => {
+      onReady(() => {
         const projectsMap = document.querySelector(".projects__map");
         const mobileMap = window.matchMedia("(max-width: 576px)");
         const header = document.querySelector(".header");
         let openCard = null;
 
         function positionCard() {
-          if (!openCard || mobileMap.matches) return;
+          if (!openCard || mobileMap.matches || !projectsMap || !header) return;
           const gap = 12;
           const pin = openCard.parentElement.getBoundingClientRect();
           const card = openCard.getBoundingClientRect();
@@ -27,30 +35,57 @@ YourNamespace = {
         }
 
         const cardObserver = new ResizeObserver(positionCard);
-        function closeCard() {
+        function closeCard(restoreFocus = false) {
           if (!openCard) return;
+          const pin = openCard.previousElementSibling;
           cardObserver.unobserve(openCard);
           openCard.classList.remove("active");
           openCard = null;
+          if (restoreFocus) {
+            pin?.focus({ preventScroll: true });
+          }
         }
 
-        projectsMap.addEventListener("click", event => {
-          if (event.target.closest(".project__map__item__button__close")) {
-            const pin = openCard?.previousElementSibling;
-            closeCard();
-            pin?.focus({ preventScroll: true });
-            return;
-          }
-          const pin = event.target.closest(".project__map__item__button");
-          if (!pin) return;
-          closeCard();
-          openCard = pin.nextElementSibling;
-          openCard.classList.add("active");
-          positionCard();
-          cardObserver.observe(openCard);
-        });
-        window.addEventListener("resize", positionCard);
-        window.addEventListener("scroll", positionCard, { passive: true });
+        if (projectsMap) {
+          projectsMap.addEventListener("click", event => {
+            if (event.target.closest(".project__map__item__button__close")) {
+              closeCard(true);
+              return;
+            }
+            const pin = event.target.closest(".project__map__item__button");
+            if (!pin) return;
+            const targetCard = pin.nextElementSibling;
+            if (openCard === targetCard) {
+              closeCard(false);
+              return;
+            }
+            closeCard(false);
+            openCard = targetCard;
+            openCard.classList.add("active");
+            positionCard();
+            cardObserver.observe(openCard);
+          });
+
+          document.addEventListener("click", event => {
+            if (!openCard) return;
+            if (
+              event.target.closest(".project__map__item__inner") ||
+              event.target.closest(".project__map__item__button")
+            ) {
+              return;
+            }
+            closeCard(false);
+          });
+
+          document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && openCard) {
+              closeCard(true);
+            }
+          });
+
+          window.addEventListener("resize", positionCard);
+          window.addEventListener("scroll", positionCard, { passive: true });
+        }
 
         const animateElems = document.querySelectorAll(".scroll_animate");
         if (animateElems.length > 0) {
@@ -116,7 +151,7 @@ YourNamespace = {
         if (item.preview) {
           const img = document.createElement("img");
           img.src = item.preview;
-          img.alt = "card__prev-img";
+          img.alt = item.name || "";
           previewLink.appendChild(img);
         } else {
           const placeholder = document.createElement("p");
@@ -196,8 +231,19 @@ YourNamespace = {
       const props = document.querySelectorAll(".product__props");
       props.forEach((prop) => {
         const propsTitle = prop.querySelector(".product__props__title");
-        propsTitle.addEventListener("click", (e) => {
-          propsTitle.closest(".product__props").classList.toggle("active");
+        if (!propsTitle) return;
+
+        function toggleProp() {
+          const isOpen = prop.classList.toggle("active");
+          propsTitle.setAttribute("aria-expanded", String(isOpen));
+        }
+
+        propsTitle.addEventListener("click", toggleProp);
+        propsTitle.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            toggleProp();
+          }
         });
       });
     },
@@ -283,7 +329,7 @@ YourNamespace = {
   },
   about: {
     init: function () {
-      document.addEventListener("DOMContentLoaded", () => {
+      onReady(() => {
         const animateElems = document.querySelectorAll(".scroll_animate");
         if (animateElems.length > 0) {
           window.addEventListener("scroll", animateOnScroll);
@@ -416,7 +462,7 @@ YourNamespace = {
         if (item.image_url) {
           const img = document.createElement("img");
           img.src = item.image_url;
-          img.alt = "card__prev-img";
+          img.alt = item.name || "";
           img.className = "news-image";
           previewLink.appendChild(img);
         } else {
@@ -510,9 +556,10 @@ YourNamespace = {
     },
 
     loadEvents: function () {
-      var bodyDataPage = document.querySelector(".identificator").dataset.page;
+      const identificator = document.querySelector(".identificator");
+      if (!identificator) return;
 
-      UTIL.fire(bodyDataPage);
+      UTIL.fire(identificator.dataset.page);
     },
   };
 
@@ -524,11 +571,27 @@ YourNamespace = {
   const navbar = document.querySelector(".header__navbar");
   const logo = document.querySelector(".header__logo");
 
-  burger.addEventListener("click", (e) => {
-    burger.classList.toggle("active");
-    navbar.classList.toggle("active");
-    logo.classList.toggle("active");
-  });
+  if (burger && navbar && logo) {
+    function setMenuOpen(isOpen) {
+      burger.classList.toggle("active", isOpen);
+      navbar.classList.toggle("active", isOpen);
+      logo.classList.toggle("active", isOpen);
+      burger.setAttribute("aria-expanded", String(isOpen));
+      burger.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
+      document.documentElement.classList.toggle("menu-open", isOpen);
+    }
+
+    burger.addEventListener("click", () => {
+      setMenuOpen(!burger.classList.contains("active"));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && burger.classList.contains("active")) {
+        setMenuOpen(false);
+        burger.focus({ preventScroll: true });
+      }
+    });
+  }
 }
 
 

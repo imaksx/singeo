@@ -10,7 +10,7 @@
                 <div class="carousel-item card" id="card-{{ forloop.counter }}">
                     <a href="{% url 'product_detail' product.id %}" class="card__preview">
                         {% if product.preview %}
-                            <img src="{{ product.preview.url }}" alt="card__prev-img">
+                            <img src="{{ product.preview.url }}" alt="{{ product.name }}">
                         {% else %}
                             <p>Изображение отсутствует</p>
                         {% endif %}

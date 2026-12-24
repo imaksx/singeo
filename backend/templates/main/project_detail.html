@@ -7,7 +7,7 @@
 <div class="container no-overflow">
     <section class="project">
         <div class="detail-layout">
-            <h2 class="detail-title">{{ project.name }}</h2>
+            <h1 class="detail-title">{{ project.name }}</h1>
             <div class="detail-preview">
                 {% if project.image %}
                     <img src="{{ project.image.url }}" alt="{{ project.name }}" class="project__preview_img">
@@ -42,6 +42,8 @@
                         <a href="{% url 'product_detail' product.id %}" class="card__preview">
                             {% if product.preview %}
                             <img src="{{ product.preview.url }}" alt="{{ product.name }}" class="card__prev-img">
+                            {% else %}
+                            <p>Изображение отсутствует</p>
                             {% endif %}
                         </a>
                         <div class="card__content">

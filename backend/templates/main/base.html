@@ -10,15 +10,16 @@
     <link rel="icon" href="{% static 'main/src/icon/favicon.ico' %}" type="image/x-icon">
    <script src="https://kit.fontawesome.com/f597576ac7.js" crossorigin="anonymous"></script>
     <title>{% block title %}Singeo{% endblock %}</title>
+    <noscript><style>.company .company__column, .sertificates__inner>div { transform: none !important; }</style></noscript>
 </head>
 
-<body data-page="index2">
+<body>
 
 
-    <a href="" id="top"></a>
+    <div id="top"></div>
 
     {% include 'includes/header.html' %}
-    <a href="#top" class="button-up">
+    <a href="#top" class="button-up" aria-label="Наверх">
       <i class="fas fa-solid fa-arrow-up-long"></i>
     </a>
     <main class="main">

@@ -7,7 +7,7 @@
 <div class="container no-overflow">
     <section class="product">
         <div class="detail-layout">
-            <h2 class="detail-title">{{ product.name }}</h2>
+            <h1 class="detail-title">{{ product.name }}</h1>
             <div class="detail-preview">
                 {% if product.preview %}
                     <img src="{{ product.preview.url }}" alt="{{ product.name }}" class="project__preview_img">
@@ -23,7 +23,7 @@
                 <div class="product__props__wrapper">
                     {% if product.specifications %}
                         <div class="product__props product__props--specifications">
-                            <div class="product__props__title">Основные технические характеристики
+                            <div class="product__props__title" role="button" tabindex="0" aria-expanded="false">Основные технические характеристики
                                 <i class="fa-solid fa-chevron-down"></i>
                             </div>
                             <div class="product__props__dropdown">
@@ -38,7 +38,7 @@
 
                     {% if product.applying_objects.exists %}
                         <div class="product__props">
-                            <div class="product__props__title">Объект применения
+                            <div class="product__props__title" role="button" tabindex="0" aria-expanded="false">Объект применения
                                 <i class="fa-solid fa-chevron-down"></i>
                             </div>
                             <div class="product__props__dropdown">
@@ -53,7 +53,7 @@
 
                     {% if product.industries.exists %}
                         <div class="product__props">
-                            <div class="product__props__title">Отрасль
+                            <div class="product__props__title" role="button" tabindex="0" aria-expanded="false">Отрасль
                                 <i class="fa-solid fa-chevron-down"></i>
                             </div>
                             <div class="product__props__dropdown">

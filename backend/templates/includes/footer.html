@@ -14,7 +14,7 @@
             <div class="footer__contacts">
                 <div class="footer__contacts__phone">
                     <img src="{% static 'main/src/icon/phone.svg' %}" alt="Телефон" class="footer__contacts__phone__icon">
-                    <a href="tel:{{ about_index.phone }}" class="footer__contacts__phone__text">{{ about_index.phone }}</a>
+                    <a href="tel:{{ about_index.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}" class="footer__contacts__phone__text">{{ about_index.phone }}</a>
                 </div>
                 <div class="footer__contacts__mail">
                     <img src="{% static 'main/src/icon/email.svg' %}" alt="Email" class="footer__contacts__mail__icon">
@@ -22,7 +22,7 @@
                 </div>
                 <div class="footer__contacts__address">
                     <img src="{% static 'main/src/icon/address.svg' %}" alt="Адрес" class="footer__contacts__address__icon">
-                    <a href="https://yandex.ru/maps/-/CLRBUMMN" target="_blank" class="footer__contacts__phone__text">
+                    <a href="https://yandex.ru/maps/-/CLRBUMMN" target="_blank" rel="noopener noreferrer" class="footer__contacts__phone__text">
                         {{ about_index.address }}
                     </a>
                 </div>

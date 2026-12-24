@@ -276,7 +276,8 @@ button {
   overflow: hidden;
 }
 
-.card img {
+.card img,
+.card video {
   display: block;
   width: 100%;
   height: 25.2rem;
@@ -813,6 +814,11 @@ button {
   font-size: 4.8rem;
   line-height: 5.4rem;
   font-weight: 700;
+}
+
+.banner__title a,
+.banner__title a:visited {
+  color: inherit;
 }
 
 .banner--home {
@@ -1357,6 +1363,7 @@ button {
 }
 
 .news__button__more,
+.products__button__more,
 .projects__button__more {
   width: 24rem;
 }
@@ -1522,6 +1529,7 @@ button {
 
   transform: scaleY(0%);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 
   transform-origin: top;
@@ -1565,6 +1573,7 @@ button {
 .filters__area.active .filters__dropdown {
   transform: scaleY(100%);
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 
@@ -1837,6 +1846,7 @@ button {
 
 
   width: max-content;
+  max-width: 100%;
   padding: 2.1rem 4rem 2.1rem 2rem;
 
   background-color: #e5e5e5;
@@ -1942,6 +1952,7 @@ button {
 
 .download__wrapper {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 3.6rem;
 }
@@ -1956,6 +1967,7 @@ button {
 
 
   width: max-content;
+  max-width: 100%;
   padding: 2.1rem 4rem 2.1rem 2rem;
 
   background-color: #e5e5e5;
@@ -2327,7 +2339,8 @@ button {
 
   .products__row .card__prev>img,
   .projects__row .card__prev>img,
-  .news__row .card__prev>img {
+  .news__row .card__prev>img,
+  .news__row .card__prev>video {
     height: auto;
     object-fit: cover;
   }
@@ -2372,6 +2385,7 @@ button {
     max-height: 0px;
     overflow: hidden;
     padding: 0;
+    border: 0;
 
     transition: all .3s ease-in-out;
   }
@@ -2385,7 +2399,9 @@ button {
 
   .filters__area.active .filters__dropdown {
     max-height: 400px;
+    overflow-y: auto;
     padding: 1.2rem 1.6rem 1.6rem;
+    border: 2px solid var(--color-accent);
   }
 
 
@@ -2479,13 +2495,20 @@ button {
     background-repeat: no-repeat;
     background-size: cover;
     color: var(--color-light) !important;
+    visibility: hidden;
 
     transition-duration: var(--transition-duration);
     transition-timing-function: ease-in-out;
   }
 
+  html:has(.header__navbar.active),
+  html.menu-open {
+    overflow: hidden;
+  }
+
   .header__navbar.active {
     left: 0;
+    visibility: visible;
   }
 
 
@@ -2506,19 +2529,21 @@ button {
     display: none;
   }
 
-  .header__navbar__list__link {
-    display: flex;
+  .header__navbar__list__item {
     width: 60%;
+    color: var(--color-light);
+    font-weight: normal;
+    padding-bottom: 0;
+  }
+
+  .header__navbar__list__link,
+  .header__navbar__list__link:visited {
+    display: flex;
+    width: 100%;
     height: 60px;
     align-items: center;
     color: var(--color-light);
     background-color: var(--color-accent-blue);
-  }
-
-  .header__navbar__list__item {
-    color: var(--color-light);
-    font-weight: normal;
-    padding-bottom: 0;
   }
 
   .banner {
@@ -2713,7 +2738,8 @@ button {
 
   .products__row .card__prev>img,
   .projects__row .card__prev>img,
-  .news__row .card__prev>img {
+  .news__row .card__prev>img,
+  .news__row .card__prev>video {
     height: auto;
     object-fit: cover;
   }
@@ -2762,6 +2788,7 @@ button {
     max-height: 0px;
     overflow: hidden;
     padding: 0;
+    border: 0;
 
     transition: all .3s ease-in-out;
   }
@@ -2775,7 +2802,9 @@ button {
 
   .filters__area.active .filters__dropdown {
     max-height: 400px;
+    overflow-y: auto;
     padding: 1.2rem 1.6rem 1.6rem;
+    border: 2px solid var(--color-accent);
   }
 
   .projects__row {
@@ -2813,5 +2842,10 @@ button {
 
   .product-project__carousel__pagination.carousel__pagination_point {
     display: flex;
+  }
+
+  .news--empty {
+    padding-top: 135px;
+    padding-inline: 3.6rem;
   }
 }

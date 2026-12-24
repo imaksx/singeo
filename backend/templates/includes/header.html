@@ -9,15 +9,15 @@
             <img class="header__logo__img" src="{% static 'main/src/img/logo-horizontal.svg' %}?v=2" alt="">
             <img class="header__logo__img header__logo__img--light" src="{% static 'main/src/img/logo-horizontal-light.svg' %}" alt="">
           </a>
-          <div class="burger">
+          <button type="button" class="burger" aria-label="Открыть меню" aria-expanded="false">
             <span class="burger__lines"></span>
-          </div>
+          </button>
         </div>
 
         <div class="header__contacts">
             <div class="header__contacts__phone">
                 <img src="{% static 'main/src/icon/phone.svg' %}" alt="Телефон" class="header__contacts__phone__icon">
-                <a href="tel:{{ about_index.phone }}" class="header__contacts__phone__text">{{ about_index.phone }}</a>
+                <a href="tel:{{ about_index.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}" class="header__contacts__phone__text">{{ about_index.phone }}</a>
             </div>
             <div class="header__contacts__mail">
                 <img src="{% static 'main/src/icon/email.svg' %}" alt="Email" class="header__contacts__mail__icon">
@@ -28,21 +28,21 @@
 
     <nav class="header__navbar navbar">
         <ul class="header__navbar__list">
-            <a href="{% url 'about' %}" class="header__navbar__list__link">
-                <li class="header__navbar__list__item">о компании</li>
-            </a>
-            <li class="header__navbar__list__divider"></li>
-            <a href="{% url 'products' %}" class="header__navbar__list__link">
-                <li class="header__navbar__list__item">продукция</li>
-            </a>
-            <li class="header__navbar__list__divider"></li>
-            <a href="{% url 'projects' %}" class="header__navbar__list__link">
-                <li class="header__navbar__list__item">проекты</li>
-            </a>
-            <li class="header__navbar__list__divider"></li>
-            <a href="{% url 'news' %}" class="header__navbar__list__link">
-                <li class="header__navbar__list__item">новости</li>
-            </a>
+            <li class="header__navbar__list__item">
+                <a href="{% url 'about' %}" class="header__navbar__list__link">о компании</a>
+            </li>
+            <li class="header__navbar__list__divider" aria-hidden="true"></li>
+            <li class="header__navbar__list__item">
+                <a href="{% url 'products' %}" class="header__navbar__list__link">продукция</a>
+            </li>
+            <li class="header__navbar__list__divider" aria-hidden="true"></li>
+            <li class="header__navbar__list__item">
+                <a href="{% url 'projects' %}" class="header__navbar__list__link">проекты</a>
+            </li>
+            <li class="header__navbar__list__divider" aria-hidden="true"></li>
+            <li class="header__navbar__list__item">
+                <a href="{% url 'news' %}" class="header__navbar__list__link">новости</a>
+            </li>
         </ul>
     </nav>
     </div>

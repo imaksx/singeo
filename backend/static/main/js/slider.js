@@ -33,8 +33,8 @@ function initSlider(carousel) {
 
   function updateControls() {
     if (arrows) {
-      setDisabled(previous, track.scrollLeft <= tolerance);
-      setDisabled(next, track.scrollLeft >= stops[stops.length - 1] - tolerance);
+      if (previous) setDisabled(previous, track.scrollLeft <= tolerance);
+      if (next) setDisabled(next, track.scrollLeft >= stops[stops.length - 1] - tolerance);
     }
     if (dots) {
       const current = stops.reduce((nearest, left, index) =>
@@ -74,6 +74,7 @@ function initSlider(carousel) {
 
   if (arrows) {
     for (const [button, direction, label] of [[previous, -1, "Назад"], [next, 1, "Вперёд"]]) {
+      if (!button) continue;
       button.setAttribute("role", "button");
       button.setAttribute("aria-label", label);
       button.tabIndex = 0;
