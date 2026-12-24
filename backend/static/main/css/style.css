@@ -1788,23 +1788,17 @@ button {
 }
 
 .product__props__dropdown {
-  max-height: 0;
-  overflow: hidden;
+  display: grid;
+  grid-template-rows: 0fr;
   opacity: 0;
-
-  z-index: -1;
-
-  transform-origin: top;
-  transition-duration: .5s;
-  transition-timing-function: linear;
+  visibility: hidden;
+  transition: grid-template-rows .35s ease, opacity .35s ease, visibility .35s ease;
 }
 
 .product__props.active .product__props__dropdown {
-  display: flex;
-  max-height: 80vh;
-  position: relative;
-
+  grid-template-rows: 1fr;
   opacity: 1;
+  visibility: visible;
 }
 
 .product__props.active i {
@@ -1812,6 +1806,8 @@ button {
 }
 
 .product__props__list {
+  min-height: 0;
+  overflow: hidden;
   list-style-type: none;
   padding-left: 2.4rem;
 }
