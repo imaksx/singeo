@@ -470,6 +470,17 @@ YourNamespace = {
           img.alt = item.name || "";
           img.className = "news-image";
           previewLink.appendChild(img);
+        } else if (item.video_url) {
+          const video = document.createElement("video");
+          video.className = "news-image";
+          video.muted = true;
+          video.preload = "metadata";
+          video.playsInline = true;
+          const source = document.createElement("source");
+          source.src = item.video_url;
+          source.type = "video/mp4";
+          video.appendChild(source);
+          previewLink.appendChild(video);
         } else {
           const placeholder = document.createElement("p");
           placeholder.textContent = "Нет изображений";

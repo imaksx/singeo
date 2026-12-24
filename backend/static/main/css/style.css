@@ -719,8 +719,9 @@ button {
 
 .banner {
   position: relative;
-
-  height: 72rem;
+  display: flex;
+  align-items: flex-end;
+  min-height: 72rem;
 
   color: var(--color-light);
 
@@ -752,6 +753,7 @@ button {
 }
 
 .news__carousel {
+  width: 100%;
   height: 100%;
 
 }
@@ -771,7 +773,10 @@ button {
 .news__carousel-item__wrapper {
   position: relative;
   isolation: isolate;
+  display: flex;
+  align-items: flex-end;
   width: 100%;
+  min-height: 72rem;
   height: 100%;
 }
 
@@ -816,7 +821,7 @@ button {
 .banner__wrapper {
   display: flex;
   flex-direction: column;
-  padding-top: 41rem;
+  padding-block: 12rem 10rem;
   z-index: 100;
 }
 
@@ -825,7 +830,7 @@ button {
 }
 
 .banner__title {
-  width: 72.8rem;
+  width: min(100%, 72.8rem);
 
   font-size: 4.8rem;
   line-height: 5.4rem;
@@ -887,17 +892,19 @@ button {
   flex-direction: row;
   flex-wrap: nowrap;
 
-  align-items: center;
+  align-items: stretch;
 
   width: 100%;
-  height: 36rem;
+  min-height: 36rem;
 }
 
 .company__column {
+  position: relative;
   display: flex;
-  flex-grow: 1;
+  flex: 1 1 50%;
+  min-width: 0;
   width: 100%;
-  height: 100%;
+  height: auto;
   align-items: center;
   transition-duration: .8s;
   transition-timing-function: var(--transition-timing-function);
@@ -936,6 +943,8 @@ button {
 }
 
 .company__column__img {
+  position: absolute;
+  inset: 0;
   object-fit: cover;
   width: 100%;
   height: 100%;
@@ -943,7 +952,7 @@ button {
 
 .company__column__wrapper {
   padding: 3.3rem 1.6rem;
-  height: 100%;
+  width: 100%;
 }
 
 .company__column__content {
@@ -2307,6 +2316,16 @@ button {
   .company__row {
     flex-wrap: wrap;
     height: auto;
+    min-height: auto;
+  }
+
+  .company__column {
+    flex: 0 0 auto;
+  }
+
+  .company__column__img {
+    position: static;
+    height: auto;
   }
 
   .company__row:first-child {
@@ -2561,15 +2580,22 @@ button {
   }
 
   .banner {
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .news__carousel-item__wrapper {
+    min-height: 100vh;
+    min-height: 100svh;
   }
 
   .banner__title {
-    width: 280px;
+    width: min(100%, 280px);
   }
 
   .banner__wrapper {
     padding-inline: 3.6rem;
+    padding-block: 12rem 9rem;
   }
 
   .banner--home {
