@@ -252,6 +252,9 @@ YourNamespace = {
     init: function () {
       const body = document.querySelector("body");
       const filters = document.querySelector(".projects__filters");
+      if (!filters) {
+        return;
+      }
       const projectsObjects = [];
       const projects = document.querySelectorAll("#projects-container .card");
 
@@ -315,6 +318,8 @@ YourNamespace = {
       }
 
       checkFilters();
+      onReady(checkFilters);
+      window.addEventListener("pageshow", checkFilters);
 
       body.addEventListener("click", (e) => {
         if (!e.target.closest(".filters__area")) {
